@@ -2,7 +2,7 @@
 
 Every screenshot below is produced by the **real detection engine** (`hushnet.detect.engine`) fed with synthetic 802.11 frames. **All identifiers are randomly generated per run** — SSID, BSSID, attacker/client MACs, channel, gateway model and IP addresses — so nothing here refers to a real network. Live-hardware results (with pseudonymized identifiers) are in `docs/LIVE-TEST-REPORT.md`.
 
-- Generated: 2026-12-02 08:05
+- Generated: 2026-12-02 08:15
 - Random seed: `1369350202`
 - Randomized SSID: `CornerBakery-d628`
 - Randomized BSSID: `48:a6:b8:39:d6:2e`
@@ -188,8 +188,8 @@ Deauth burst followed by EAPOL-Key M3 within 0s on 48:a6:b8:39:d6:2e.
 **Evidence**
 
 - `eapol_message`: 3
-- `deauth_burst_ts`: 1796186030.946291
-- `eapol_ts`: 1796186031.096291
+- `deauth_burst_ts`: 1796186656.2620316
+- `eapol_ts`: 1796186656.4120317
 - `delta_s`: 0.15
 - `handshake_frames_seen`: 3
 - `window_s`: 15

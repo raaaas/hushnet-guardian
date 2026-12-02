@@ -1,6 +1,6 @@
 # HUSH//NET Guardian
 
-![HUSH//NET Guardian — Monitor. Detect. Defend.](assets/hushnet-banner.jpg)
+![HUSH//NET Guardian — Monitor. Detect. Stay ahead.](assets/brand/hushnet-guardian-social.png)
 
 ## Table of contents
 
@@ -39,8 +39,9 @@ wipes it at startup, and prefixes **every** alert with `[Demo]`.
 detected attack. It is generated from synthetic frames through the real detector,
 with every SSID, MAC and IP randomized — no radio required.
 
-Brand assets (mark, logo and social preview) are bundled in `assets/brand/`; the
-dashboard uses `assets/hushnet-icon.png` as its favicon and header icon.
+Brand assets from `assets/brand/` are used here: `hushnet-guardian-social.png` is
+the README banner, `hushnet-guardian-mark.svg` is the dashboard header icon, and
+`favicon.ico` is derived from `hushnet-guardian-mark.png`.
 
 ---
 

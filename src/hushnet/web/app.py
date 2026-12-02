@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import asyncio
+import mimetypes
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
@@ -83,11 +84,22 @@ def create_app(runtime: Runtime, ui_dir: Optional[Path | str] = None,
 
     @app.get("/favicon.ico")
     async def favicon():
-        icon = ui.parent / "assets" / "hushnet-icon.png"
+        icon = ui.parent / "assets" / "favicon.ico"
         if icon.is_file():
-            return FileResponse(icon, media_type="image/png",
+            return FileResponse(icon, media_type="image/x-icon",
                                 headers={"Cache-Control": "public, max-age=86400"})
         return Response(status_code=204)
+
+    @app.get("/assets/{asset_path:path}")
+    async def brand_asset(asset_path: str):
+        """Serve files from the project's brand-asset directory (read-only)."""
+        root = (ui.parent / "assets").resolve()
+        target = (root / asset_path).resolve()
+        if not target.is_relative_to(root) or not target.is_file():
+            raise HTTPException(status_code=404, detail="Asset not found")
+        media = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+        return FileResponse(target, media_type=media,
+                            headers={"Cache-Control": "public, max-age=86400"})
 
     @app.websocket("/ws")
     async def websocket(ws: WebSocket):

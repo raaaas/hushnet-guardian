@@ -19,7 +19,7 @@
     "gateway_model": "Gateway-bb6e",
     "gateway_short": "GW-aed"
   },
-  "generated": "2026-12-02T08:05:10",
+  "generated": "2026-12-02T08:15:34",
   "alerts": [
     {
       "rule": "deauth_flood",
@@ -159,8 +159,8 @@
       "channel": 7,
       "evidence": {
         "eapol_message": 3,
-        "deauth_burst_ts": 1796186030.946291,
-        "eapol_ts": 1796186031.096291,
+        "deauth_burst_ts": 1796186656.2620316,
+        "eapol_ts": 1796186656.4120317,
         "delta_s": 0.15,
         "handshake_frames_seen": 3,
         "window_s": 15
