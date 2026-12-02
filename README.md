@@ -6,6 +6,8 @@
 
 - [Quick start (live VR400)](#quick-start-live-vr400)
 - [Synthetic demo (UI testing only)](#synthetic-demo-ui-testing-only)
+- [Can this run on other modems?](#can-this-run-on-other-modems)
+- [Rooting & connector guide (authorized only)](docs/agent-rooting.md)
 - [Live VR400 capture](#live-vr400-capture)
   - [The VR400 agent is single-client](#the-vr400-agent-is-single-client)
   - [Run alongside wifit3 (second agent)](#run-alongside-wifit3-optional-second-agent)
@@ -80,6 +82,21 @@ uv run hushnet --demo --ssid MapleGuest-4d2f --web-port 8080
 
 If `uv sync` is unavailable, use the system Python command above. Only
 `fastapi`, `uvicorn` and `websockets` are needed; SQLite is stdlib.
+
+## Can this run on other modems?
+
+Most modern Linux-based cable/DSL modems and access points can act as the
+capture source **once you have root (or an equivalent authorized capture agent)**
+on the device. HUSH//NET itself stays passive — it never transmits and never
+modifies the router. What varies by device is whether its Wi-Fi chipset/driver
+can expose raw 802.11 frames, and whether vendor-supported root/SSH/serial
+access exists on your exact model and firmware.
+
+See [`docs/agent-rooting.md`](docs/agent-rooting.md) for an **authorized-only**
+agent workflow: safe assessment, CVE research (with public NVD/CVE references),
+supported root paths, stop conditions, and the connector steps that make a
+rooted modem ready for this task. Exploit steps for devices you do not own are
+out of scope.
 
 ---
 
