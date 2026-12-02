@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="360" viewBox="0 0 1400 360">
+<defs><linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8be0ca"/><stop offset="1" stop-color="#3caa96"/></linearGradient></defs>
+<g transform="translate(12 12) scale(.65)">
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#29463f" stroke-width="3"/>
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#203a34" stroke-width="2" stroke-dasharray="3 13"/>
+  <path d="M256 62 390 118v116c0 94-54 165-134 214-80-49-134-120-134-214V118z" fill="#0d1714" stroke="url(#teal)" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M256 88 365 134v99c0 78-42 137-109 181-67-44-109-103-109-181v-99z" fill="none" stroke="#294c43" stroke-width="3"/>
+  <g fill="none" stroke="#72d5bd" stroke-width="16" stroke-linecap="round"><path d="M164 202c51-45 133-45 184 0"/><path d="M190 238c37-32 95-32 132 0"/><path d="M219 273c21-18 53-18 74 0"/></g>
+  <circle cx="256" cy="302" r="12" fill="#72d5bd"/>
+  <circle cx="369" cy="151" r="18" fill="#0d1714" stroke="#e45b60" stroke-width="6"/><circle cx="369" cy="151" r="6" fill="#e45b60"/>
+</g>
+<text x="390" y="170" fill="#e7eeeb" font-family="Inter,Arial,sans-serif" font-size="112" font-weight="700" letter-spacing="5">HUSH//NET</text>
+<text x="398" y="250" fill="#66c6b1" font-family="Inter,Arial,sans-serif" font-size="38" font-weight="600" letter-spacing="9">GUARDIAN</text>
+<text x="398" y="302" fill="#9aa9a4" font-family="Inter,Arial,sans-serif" font-size="23" letter-spacing="3">WI-FI THREAT MONITORING</text>
+</svg>

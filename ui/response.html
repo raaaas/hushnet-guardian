@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUSH//NET — Response Center</title>
+  <link rel="icon" type="image/png" href="/favicon.ico" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'healthy': '#4F9E8E',
+        'on-healthy': '#001D17',
+        'healthy-container': '#13352E',
+        'on-healthy-container': '#A2F2DF',
+        'warning': '#E2A856',
+        'on-warning': '#2A1800',
+        'warning-container': '#3A260A',
+        'on-warning-container': '#FFDEA8',
+        'threat': '#E05252',
+        'on-threat': '#1B1B1B',
+        'threat-container': '#4A1215',
+        'on-threat-container': '#FFDAD6',
+        'light-primary': '#076859',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2F8172',
+        'light-on-primary-container': '#F4FFFA',
+        'light-secondary': '#48645D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7E6DD',
+        'light-on-secondary-container': '#4C6861',
+        'light-tertiary': '#8C4939',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A96150',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF7',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF7',
+        'light-surface-dim': '#D7DBD8',
+        'light-surface-bright': '#F7FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFEC',
+        'light-surface-container-high': '#E6E9E6',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DAE5E0',
+        'light-on-surface-variant': '#3F4946',
+        'light-outline': '#6F7976',
+        'light-outline-variant': '#BEC9C5',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#86D5C3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#86D5C3',
+        'dark-on-primary': '#00382F',
+        'dark-primary-container': '#4F9E8E',
+        'dark-on-primary-container': '#001D17',
+        'dark-secondary': '#AECDC4',
+        'dark-on-secondary': '#19352F',
+        'dark-secondary-container': '#304C45',
+        'dark-on-secondary-container': '#9DBCB3',
+        'dark-tertiary': '#FFB4A3',
+        'dark-on-tertiary': '#551F12',
+        'dark-tertiary-container': '#CA7C69',
+        'dark-on-tertiary-container': '#350801',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A38',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#313634',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3F4946',
+        'dark-on-surface-variant': '#BEC9C5',
+        'dark-outline': '#88938F',
+        'dark-outline-variant': '#3F4946',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#0D6A5C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'telemetry-pulse': '2800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'telemetry-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'telemetry-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&amp;family=Lato:wght@400;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Observatory Shell Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface/95 border-b border-dark-outline-variant px-gutter-xl py-gutter-md">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="/" class="flex items-center gap-gutter-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-healthy ring-4 ring-healthy/20"></span>
+            <span class="font-headline text-headline-md tracking-tight text-dark-on-surface" data-design-text-token="headline-md">HUSH//NET</span>
+          </a>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">DEMO MODE</span>
+          </span>
+          <div class="hidden xl:flex items-center gap-gutter-md pl-gutter-md border-l border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+            <span>SSID: <strong id="hdr-ssid" class="text-dark-on-surface font-medium">HOME_NETWORK</strong></span>
+            <span class="text-dark-outline">·</span>
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span>Status:</span>
+              <span id="hdr-status-dot" class="w-1.5 h-1.5 rounded-full bg-healthy"></span>
+              <strong id="hdr-status-text" class="text-healthy font-medium">MONITORING</strong>
+            </span>
+            <span class="text-dark-outline">·</span>
+            <span>Router: <strong id="hdr-router" class="text-dark-on-surface font-medium">CONNECTED</strong></span>
+            <span class="text-dark-outline">·</span>
+            <span>Last scan: <strong id="hdr-last-scan" class="text-dark-on-surface font-medium">12s ago</strong></span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <nav aria-label="Primary" class="flex items-center gap-gutter-xs bg-dark-surface-container-low p-gutter-xs rounded border border-dark-outline-variant">
+            <a href="/" class="px-gutter-md py-gutter-xs rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Observatory</span>
+            </a>
+            <a href="/threats" class="px-gutter-md py-gutter-xs rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Threat Center</span>
+            </a>
+            <a href="/response" class="px-gutter-md py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-lg" aria-current="page">
+              <span data-design-text-token="label-lg">Response Center</span>
+            </a>
+            <a href="/connection" class="px-gutter-md py-gutter-xs rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Connection</span>
+            </a>
+          </nav>
+
+          <button type="button" aria-label="Settings and profile" class="inline-flex items-center justify-center w-9 h-9 rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high border border-dark-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Response Center</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+            Execute firewall and VLAN containment actions on the TP-Link Archer VR400 V2. Disruptive actions require confirmation and await router acknowledgment.
+          </p>
+        </div>
+      </section>
+
+      <!-- Active Devices Requiring or Available for Action -->
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg" id="response-cards">
+        <!-- Populated by JS -->
+      </section>
+
+      <!-- Action History Log -->
+      <section class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Action History</h2>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">Archer VR400 V2 · nftables / ebtables</span>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full border border-dark-outline-variant rounded bg-dark-surface-container-lowest overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-dark-outline-variant bg-dark-surface-container">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider">Timestamp</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider">Action</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider">Target Device</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider">MAC Address</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider">Result</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider">Router Note</th>
+              </tr>
+            </thead>
+            <tbody id="action-history-body" class="divide-y divide-dark-outline-variant/50">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Confirmation Dialog -->
+    <dialog id="confirm-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="confirm-title" aria-describedby="confirm-body" class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg max-w-md w-full text-dark-on-surface backdrop:bg-dark-scrim/75">
+      <header class="mb-gutter-md">
+        <h2 id="confirm-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Confirm defensive action?</h2>
+      </header>
+      <div id="confirm-body" class="mb-gutter-lg">
+        <p id="confirm-desc" class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md"></p>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="closeConfirm()" class="px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-dark-outline font-label text-label-lg">
+          Cancel
+        </button>
+        <button type="button" id="confirm-submit-btn" onclick="executeConfirmedAction()" class="px-gutter-md py-gutter-sm rounded-sm bg-threat text-on-threat hover:opacity-90 font-label text-label-lg">
+          Confirm Action
+        </button>
+      </footer>
+    </dialog>
+  </div>
+
+  <script src="/static/live.js" defer></script>
+
+</body></html>

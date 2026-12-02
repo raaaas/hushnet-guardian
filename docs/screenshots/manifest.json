@@ -1,0 +1,256 @@
+{
+  "seed": 1369350202,
+  "identifiers": {
+    "ssid": "CornerBakery-d628",
+    "bssid": "48:a6:b8:39:d6:2e",
+    "attacker": "ca:7c:f8:48:7b:c2",
+    "rogue": "1e:8b:d3:f1:d0:d9",
+    "clients": [
+      "f0:18:98:eb:42:a6",
+      "f4:f2:6d:e2:a0:e3",
+      "a4:83:e7:86:97:75",
+      "f4:f2:6d:08:66:75",
+      "c8:3a:35:76:86:f9",
+      "f4:f2:6d:c4:94:64"
+    ],
+    "channel": 7,
+    "subnet": "10.34.135.0/24",
+    "gateway_ip": "10.34.135.1",
+    "gateway_model": "Gateway-bb6e",
+    "gateway_short": "GW-aed"
+  },
+  "generated": "2026-12-02T08:05:10",
+  "alerts": [
+    {
+      "rule": "deauth_flood",
+      "severity": "critical",
+      "title": "Broadcast deauthentication attack",
+      "file": "01-deauth-flood.png",
+      "attacker_mac": null,
+      "ap_bssid": "48:a6:b8:39:d6:2e",
+      "channel": 7,
+      "evidence": {
+        "frame_count": 12,
+        "distinct_sources": 1,
+        "sources": [
+          "48:a6:b8:39:d6:2e"
+        ],
+        "reason_codes": [
+          7
+        ],
+        "broadcast_destination": true,
+        "window_s": 10,
+        "spoofed_source": true,
+        "claimed_source": "48:a6:b8:39:d6:2e",
+        "reason_text": "Class 3 frame received from nonassociated STA"
+      }
+    },
+    {
+      "rule": "evil_twin",
+      "severity": "critical",
+      "title": "Evil twin: 'CornerBakery-d628' on 1e:8b:d3:f1:d0:d9",
+      "file": "02-evil-twin.png",
+      "attacker_mac": "1e:8b:d3:f1:d0:d9",
+      "ap_bssid": "1e:8b:d3:f1:d0:d9",
+      "channel": 7,
+      "evidence": {
+        "bssid": "1e:8b:d3:f1:d0:d9",
+        "vendor": "Locally administered (randomized)",
+        "oui": "1E:8B:D3",
+        "channel": 7,
+        "security": "OPEN",
+        "legit_security": "WPA2",
+        "security_downgrade": true,
+        "legitimate_bssids": [
+          "48:a6:b8:39:d6:2e"
+        ],
+        "sightings": 3
+      }
+    },
+    {
+      "rule": "wps_attack",
+      "severity": "high",
+      "title": "WPS attack from ca:7c:f8:48:7b:c2",
+      "file": "03-wps-eap-wsc.png",
+      "attacker_mac": "ca:7c:f8:48:7b:c2",
+      "ap_bssid": "48:a6:b8:39:d6:2e",
+      "channel": 7,
+      "evidence": {
+        "attempt_frames": 5,
+        "distinct_macs": 1,
+        "eap_wsc": true,
+        "eap_wsc_frames": 5,
+        "sources": [
+          "ca:7c:f8:48:7b:c2"
+        ],
+        "sample_macs": [
+          "ca:7c:f8:48:7b:c2"
+        ],
+        "window_s": 10,
+        "trigger": [
+          "rate",
+          "single_mac_burst",
+          "eap_wsc_sequence"
+        ]
+      }
+    },
+    {
+      "rule": "wps_attack",
+      "severity": "high",
+      "title": "WPS attack from e2:6b:3d:1d:76:0d",
+      "file": "04-wps-association.png",
+      "attacker_mac": "e2:6b:3d:1d:76:0d",
+      "ap_bssid": "48:a6:b8:39:d6:2e",
+      "channel": 7,
+      "evidence": {
+        "attempt_frames": 4,
+        "distinct_macs": 1,
+        "eap_wsc": false,
+        "eap_wsc_frames": 0,
+        "sources": [
+          "e2:6b:3d:1d:76:0d"
+        ],
+        "sample_macs": [
+          "e2:6b:3d:1d:76:0d"
+        ],
+        "window_s": 10,
+        "trigger": [
+          "single_mac_burst"
+        ]
+      }
+    },
+    {
+      "rule": "auth_flood",
+      "severity": "high",
+      "title": "Authentication flood (10 distinct MACs)",
+      "file": "05-auth-flood.png",
+      "attacker_mac": null,
+      "ap_bssid": "48:a6:b8:39:d6:2e",
+      "channel": 7,
+      "evidence": {
+        "frame_count": 24,
+        "distinct_macs": 24,
+        "locally_administered": 0,
+        "locally_administered_ratio": 0.0,
+        "sample_macs": [
+          "00:1c:10:15:a3:b1",
+          "00:1c:10:57:ae:98",
+          "00:1c:10:ab:eb:64",
+          "48:a6:b8:a0:fe:2e",
+          "48:a6:b8:c7:07:39",
+          "48:a6:b8:d3:f4:c2",
+          "b0:be:76:9b:8d:1f",
+          "b0:be:76:cb:77:77",
+          "b0:be:76:db:0e:c6",
+          "b0:be:76:f5:3a:16",
+          "c8:3a:35:48:f6:40",
+          "c8:3a:35:97:c4:9f"
+        ],
+        "window_s": 10
+      }
+    },
+    {
+      "rule": "handshake_capture",
+      "severity": "high",
+      "title": "Handshake capture sequence detected",
+      "file": "06-handshake-capture.png",
+      "attacker_mac": null,
+      "ap_bssid": "48:a6:b8:39:d6:2e",
+      "channel": 7,
+      "evidence": {
+        "eapol_message": 3,
+        "deauth_burst_ts": 1796186030.946291,
+        "eapol_ts": 1796186031.096291,
+        "delta_s": 0.15,
+        "handshake_frames_seen": 3,
+        "window_s": 15
+      }
+    },
+    {
+      "rule": "pmkid_attempt",
+      "severity": "medium",
+      "title": "PMKID capture attempt",
+      "file": "07-pmkid.png",
+      "attacker_mac": null,
+      "ap_bssid": "48:a6:b8:39:d6:2e",
+      "channel": 7,
+      "evidence": {
+        "eapol_message": 1,
+        "pmkid": "00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff",
+        "source": "48:a6:b8:39:d6:2e",
+        "destination": "b0:be:76:63:02:75",
+        "bssid": "48:a6:b8:39:d6:2e",
+        "correlated": true
+      }
+    },
+    {
+      "rule": "probe_flood",
+      "severity": "informational",
+      "title": "Probe request flood (50 MACs)",
+      "file": "08-probe-flood.png",
+      "attacker_mac": null,
+      "ap_bssid": null,
+      "channel": 7,
+      "evidence": {
+        "distinct_macs": 55,
+        "frame_count": 55,
+        "window_s": 10,
+        "sample_macs": [
+          "00:1c:10:2e:19:2e",
+          "00:1c:10:3d:53:df",
+          "00:1c:10:43:33:c0",
+          "00:1c:10:47:6d:cc",
+          "00:1c:10:9b:17:dd",
+          "00:1c:10:cc:15:a8",
+          "00:1c:10:d3:0e:cc",
+          "00:1c:10:fe:55:e0",
+          "48:a6:b8:2a:fb:13",
+          "48:a6:b8:49:69:87",
+          "48:a6:b8:66:cd:df",
+          "48:a6:b8:70:cd:c5"
+        ]
+      }
+    },
+    {
+      "rule": "beacon_flood",
+      "severity": "medium",
+      "title": "Beacon flood: 10 BSSIDs claim 'CornerBakery-d628'",
+      "file": "09-beacon-flood.png",
+      "attacker_mac": null,
+      "ap_bssid": null,
+      "channel": 7,
+      "evidence": {
+        "distinct_bssids": [
+          "12:a0:c6:a5:77:45",
+          "1e:c3:7a:a6:84:fe",
+          "22:72:61:4b:5c:39",
+          "32:f8:8f:49:ba:27",
+          "3e:c3:21:bb:e6:59",
+          "42:68:58:a5:1a:9c",
+          "48:a6:b8:39:d6:2e",
+          "56:5b:e6:2e:85:36",
+          "6e:de:ac:76:fa:a9",
+          "8e:50:4f:b9:d9:38",
+          "aa:7c:0d:c0:9e:76",
+          "ba:ef:28:44:02:a4",
+          "d2:c1:17:e7:4a:25"
+        ],
+        "count": 13,
+        "window_s": 10
+      }
+    },
+    {
+      "rule": "channel_anomaly",
+      "severity": "low",
+      "title": "Channel anomaly on 48:a6:b8:39:d6:2e",
+      "file": "10-channel-anomaly.png",
+      "attacker_mac": null,
+      "ap_bssid": "48:a6:b8:39:d6:2e",
+      "channel": 8,
+      "evidence": {
+        "learned_channel": 7,
+        "observed_channel": 8
+      }
+    }
+  ]
+}

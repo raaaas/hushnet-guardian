@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUSH//NET — Network Connection</title>
+  <link rel="icon" type="image/png" href="/favicon.ico" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'healthy': '#4F9E8E',
+        'on-healthy': '#001D17',
+        'healthy-container': '#13352E',
+        'on-healthy-container': '#A2F2DF',
+        'warning': '#E2A856',
+        'on-warning': '#2A1800',
+        'warning-container': '#3A260A',
+        'on-warning-container': '#FFDEA8',
+        'threat': '#E05252',
+        'on-threat': '#1B1B1B',
+        'threat-container': '#4A1215',
+        'on-threat-container': '#FFDAD6',
+        'light-primary': '#076859',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2F8172',
+        'light-on-primary-container': '#F4FFFA',
+        'light-secondary': '#48645D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7E6DD',
+        'light-on-secondary-container': '#4C6861',
+        'light-tertiary': '#8C4939',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A96150',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF7',
+        'light-on-background': '#181C1B',
+        'light-surface': '#F7FAF7',
+        'light-surface-dim': '#D7DBD8',
+        'light-surface-bright': '#F7FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container': '#EBEFEC',
+        'light-surface-container-high': '#E6E9E6',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DAE5E0',
+        'light-on-surface-variant': '#3F4946',
+        'light-outline': '#6F7976',
+        'light-outline-variant': '#BEC9C5',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1EF',
+        'light-inverse-primary': '#86D5C3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#86D5C3',
+        'dark-on-primary': '#00382F',
+        'dark-primary-container': '#4F9E8E',
+        'dark-on-primary-container': '#001D17',
+        'dark-secondary': '#AECDC4',
+        'dark-on-secondary': '#19352F',
+        'dark-secondary-container': '#304C45',
+        'dark-on-secondary-container': '#9DBCB3',
+        'dark-tertiary': '#FFB4A3',
+        'dark-on-tertiary': '#551F12',
+        'dark-tertiary-container': '#CA7C69',
+        'dark-on-tertiary-container': '#350801',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101413',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101413',
+        'dark-surface-dim': '#101413',
+        'dark-surface-bright': '#363A38',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1B',
+        'dark-surface-container': '#1C201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#313634',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3F4946',
+        'dark-on-surface-variant': '#BEC9C5',
+        'dark-outline': '#88938F',
+        'dark-outline-variant': '#3F4946',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#0D6A5C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'telemetry-pulse': '2800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'telemetry-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'telemetry-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&amp;family=Lato:wght@400;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Onboarding Header -->
+    <header class="border-b border-dark-outline-variant px-gutter-xl py-gutter-md">
+      <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="/" class="flex items-center gap-gutter-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-healthy ring-4 ring-healthy/20"></span>
+            <span class="font-headline text-headline-md tracking-tight text-dark-on-surface" data-design-text-token="headline-md">HUSH//NET</span>
+          </a>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-mono-sm">DEMO MODE</span>
+        </div>
+
+        <a href="/" class="px-gutter-md py-gutter-xs rounded-sm bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-lg">
+          Return to Observatory
+        </a>
+      </div>
+    </header>
+
+    <!-- Centered Onboarding Instrument -->
+    <main class="flex-1 flex flex-col items-center justify-center px-gutter-xl py-gutter-xl gap-gutter-lg">
+
+      <!-- State Preview Bar -->
+      <div class="flex flex-wrap items-center gap-gutter-xs bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-xs" role="group" aria-label="Connection state preview">
+        <button type="button" onclick="setConnState(&#39;not_connected&#39;)" data-cs="not_connected" class="cs-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm bg-dark-primary text-dark-on-primary">Not Connected</button>
+        <button type="button" onclick="setConnState(&#39;connecting&#39;)" data-cs="connecting" class="cs-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">Connecting</button>
+        <button type="button" onclick="setConnState(&#39;connected&#39;)" data-cs="connected" class="cs-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">Connected</button>
+        <button type="button" onclick="setConnState(&#39;agent_unavailable&#39;)" data-cs="agent_unavailable" class="cs-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">Agent Unavailable</button>
+        <button type="button" onclick="setConnState(&#39;failed&#39;)" data-cs="failed" class="cs-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface">Connection Failed</button>
+      </div>
+
+      <section class="w-full max-w-xl bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <div>
+          <p class="font-mono text-mono-sm text-dark-primary uppercase tracking-wider mb-gutter-xs">A quiet guardian for your network</p>
+          <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Connect to Router Guardian</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs text-pretty" data-design-text-token="body-md">
+            Select the Wi-Fi network to observe. Monitoring requires both an authorized SSH/API link to the modified TP-Link Archer VR400 V2 router and an active <span class="font-mono text-dark-on-surface">hushd-agent</span> daemon—entering an SSID alone does not establish access.
+          </p>
+        </div>
+
+        <!-- SSID Input -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="ssid-input" class="font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider">Target Wi-Fi SSID</label>
+          <input id="ssid-input" type="text" value="HOME_NETWORK" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md focus:border-dark-primary focus:ring-0">
+        </div>
+
+        <!-- Dual Handshake Status -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="bg-dark-surface-container border border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider">Router Link</span>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="router-dot" class="w-2 h-2 rounded-full bg-dark-outline"></span>
+              <span id="router-status" class="font-mono text-mono-sm text-dark-on-surface">NOT CONNECTED</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">Archer VR400 V2 · 192.168.1.1</span>
+          </div>
+
+          <div class="bg-dark-surface-container border border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider">Monitoring Agent</span>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="agent-dot" class="w-2 h-2 rounded-full bg-dark-outline"></span>
+              <span id="agent-status" class="font-mono text-mono-sm text-dark-on-surface">STANDBY</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">hushd-agent v0.4.2</span>
+          </div>
+        </div>
+
+        <!-- Diagnostic Message -->
+        <div id="conn-feedback" class="hidden rounded border px-gutter-md py-gutter-sm font-body text-body-sm"></div>
+
+        <!-- Action -->
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-dark-outline-variant">
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">Auth: Ed25519 Keypair</span>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="connect-btn" onclick="startHandshake()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change font-label text-label-lg">
+            <span data-design-text-token="label-lg" id="connect-btn-label">Start Monitoring</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/live.js" defer></script>
+
+</body></html>
